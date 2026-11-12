@@ -17,8 +17,7 @@ def main():
         sys.exit("android/ not found - run: flutter create --org com.posekaro --project-name posekaro --platforms android .")
     xml = manifest.read_text()
     for p in ['<uses-permission android:name="android.permission.CAMERA"/>',
-              '<uses-feature android:name="android.hardware.camera" android:required="false"/>',
-              '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>']:
+              '<uses-feature android:name="android.hardware.camera" android:required="false"/>']:
         if p not in xml:
             xml = xml.replace("<application", f"{p}\n    <application", 1)
     xml = re.sub(r'android:label="[^"]*"', 'android:label="PoseKaro"', xml, count=1)
