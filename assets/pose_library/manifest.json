@@ -1,0 +1,45 @@
+{
+ "categories": [
+  {
+   "id": "old_money",
+   "name": "Old Money"
+  },
+  {
+   "id": "street",
+   "name": "Streetwear"
+  },
+  {
+   "id": "candid",
+   "name": "Candid Walk"
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror Selfie"
+  },
+  {
+   "id": "sitting",
+   "name": "Sitting & Stairs"
+  },
+  {
+   "id": "cafe",
+   "name": "Cafe & City"
+  },
+  {
+   "id": "travel",
+   "name": "Travel & Nature"
+  },
+  {
+   "id": "desi",
+   "name": "Desi"
+  },
+  {
+   "id": "night",
+   "name": "Night & Flash"
+  },
+  {
+   "id": "moody",
+   "name": "Moody Aesthetic"
+  }
+ ],
+ "poses": []
+}

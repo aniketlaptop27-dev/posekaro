@@ -1,0 +1,12 @@
+.dart_tool/
+build/
+.flutter-plugins*
+.idea/
+*.iml
+__pycache__/
+android/
+ios/
+web/
+linux/
+macos/
+windows/

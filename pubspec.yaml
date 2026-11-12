@@ -1,0 +1,39 @@
+name: posekaro
+description: "PoseKaro - copy any pose with a see-through camera overlay. Personal build."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.0+2
+  google_mlkit_pose_detection: ^0.12.0
+  sensors_plus: ^6.0.1
+  provider: ^6.1.2
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.4
+  image_picker: ^1.1.2
+  gal: ^2.3.0
+  share_plus: ^10.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/pose_library/
+    - assets/pose_library/images/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/brand/icon.png"
+  adaptive_icon_background: "#0E0B10"
+  adaptive_icon_foreground: "assets/brand/icon_foreground.png"
