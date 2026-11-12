@@ -21,6 +21,10 @@ def main():
         if p not in xml:
             xml = xml.replace("<application", f"{p}\n    <application", 1)
     xml = re.sub(r'android:label="[^"]*"', 'android:label="PoseKaro"', xml, count=1)
+    impeller = ('<meta-data android:name="io.flutter.embedding.android.EnableImpeller" '
+                'android:value="false" />')
+    if "EnableImpeller" not in xml:
+        xml = xml.replace("</application>", f"    {impeller}\n    </application>", 1)
     if "android:screenOrientation" not in xml:
         xml = xml.replace('android:name=".MainActivity"',
                           'android:name=".MainActivity"\n            android:screenOrientation="portrait"', 1)
@@ -42,6 +46,15 @@ def main():
             t = re.sub(r"minSdk\s+flutter\.minSdkVersion", "minSdk 23", t)
             # Skip Android lint on release builds (it can crash on third-party plugins;
             # not needed for a personal sideloaded app).
+            if "isMinifyEnabled" not in t and "minifyEnabled" not in t:
+                if name.endswith(".kts"):
+                    t = t.replace('signingConfig = signingConfigs.getByName("debug")',
+                                  'signingConfig = signingConfigs.getByName("debug")\n'
+                                  '            isMinifyEnabled = false\n            isShrinkResources = false', 1)
+                else:
+                    t = t.replace("signingConfig signingConfigs.debug",
+                                  "signingConfig signingConfigs.debug\n"
+                                  "            minifyEnabled false\n            shrinkResources false", 1)
             if "checkReleaseBuilds" not in t:
                 block = ("\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n"
                          if name.endswith(".kts") else

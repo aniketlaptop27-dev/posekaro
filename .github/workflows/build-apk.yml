@@ -48,7 +48,7 @@ jobs:
         run: |
           flutter pub get
           dart run flutter_launcher_icons
-          flutter build apk --release --target-platform android-arm64
+          flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk PoseKaro.apk
           ls -lh PoseKaro.apk
 
