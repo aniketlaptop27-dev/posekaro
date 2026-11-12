@@ -40,6 +40,13 @@ def main():
             t = re.sub(r"minSdk\s*=\s*[\w.]+", "minSdk = 23", t)
             t = re.sub(r"minSdkVersion\s+[\w.]+", "minSdkVersion 23", t)
             t = re.sub(r"minSdk\s+flutter\.minSdkVersion", "minSdk 23", t)
+            # Skip Android lint on release builds (it can crash on third-party plugins;
+            # not needed for a personal sideloaded app).
+            if "checkReleaseBuilds" not in t:
+                block = ("\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n"
+                         if name.endswith(".kts") else
+                         "\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n")
+                t = re.sub(r"^android\s*\{", lambda m: m.group(0) + block, t, count=1, flags=re.M)
             g.write_text(t)
             print(f"patched {name} (minSdk 23)")
 
